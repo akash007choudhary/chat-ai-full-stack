@@ -1,0 +1,42 @@
+.chats {
+    width: 100%;
+    max-width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2rem 8rem;
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
+}
+
+
+.userDiv {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 0.9rem;
+}
+
+
+.gptDiv {
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.userMessage {
+    background-color: #323232;
+    padding: 10px 20px;
+    border-radius: 14px;
+    margin-left: 15rem;
+    max-width: 500px;
+    width: fit-content;
+}
+
+.hljs {
+    border-radius: 14px !important;
+}
+
+pre {
+    white-space: pre-wrap;
+}

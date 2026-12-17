@@ -7,7 +7,15 @@ const client = new OpenAI({
 });
 
 async function askAI(prompt) {
-  const models = ["meta/muse-ember-1.1:free", "google/gemma-4-26b-a4b-it:free"];
+  // 1TS IS VERY FAST MOSTLY AS COMAPRED TO OTHERS 
+  const models = [
+    "nvidia/nemotron-3.5-lightning:free",
+    "meta/muse-ember-1.1:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "recursive/flint-v1.1:free",
+    "z-ai/glm-5.3:free"
+  ];
 
   for (const model of models) {
     try {

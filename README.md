@@ -39,19 +39,6 @@ It allows your frontend to communicate with your backend even when they run on d
 
 We can use `Thread` or `thread` as the JavaScript variable name for the model, but `Thread` is the common naming convention.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## POST `/chat` – Main Chat Route
 
 This is the most important route in our backend. It connects the frontend, AI API and MongoDB.
@@ -179,3 +166,71 @@ If something goes wrong during the process, the catch block handles the error an
 Currently, we send only the latest message to `askAI(message)`. This means the AI doesn't automatically know the previous messages in that conversation.
 
 To make the AI remember the conversation, we need to send the previous chat history along with the latest message.
+
+### getreply() Function
+
+The `getreply()` function handles communication between the frontend and backend to get the AI's response.
+
+**Working:**
+
+1. **Create request options:** Creates an `options` object that defines how the request will be sent to the backend.
+
+   - `method: "POST"` – Tells the backend that we want to send data.
+   - `headers` – Tells the backend that the data is in JSON format.
+   - `body` – Contains the user's message and current thread ID.
+   - `JSON.stringify()` – Converts the JavaScript object into JSON text so it can be sent.
+2. **Send the request:** Uses `fetch()` to send the user's message and thread ID to the backend API.
+3. **Receive the response:** Uses `response.json()` to convert the backend's JSON response into a JavaScript object.
+4. **Update the reply:** Uses `setreply(data.reply)` to store the AI-generated response in React state and update the UI.
+5. **Handle errors:** Uses `try-catch` to catch errors that may occur during the API request.
+
+**When is it called?**
+
+- When the user clicks the send button.
+- When the user presses the Enter key.
+
+
+
+
+
+### useEffect() Hook
+
+`useEffect()` is a React hook used to perform side effects in a component. It runs code when a component renders or when specified state variables change.
+
+**Example:**
+
+```jsx
+useEffect(() => {
+    if(prompt && reply) {
+        setPrevChats(prevChats => (
+            [...prevChats, {
+                role: "user",
+                content: prompt
+            },{
+                role: "assistant",
+                content: reply
+            }]
+        ));
+    }
+
+    setprompt("");
+}, [reply]);
+```
+
+**Explanation:**
+
+1. `[reply]` – The useEffect runs whenever the `reply` state changes.
+2. `if(prompt && reply)` – Checks whether both the user's prompt and AI's reply exist.
+3. `setPrevChats()` – Adds the user's message and AI's response to the previous chat history.
+4. `...prevChats` – Copies all existing chat messages without deleting them.
+5. `setprompt("")` – Clears the input field after processing the response.
+
+**Why use useEffect here?**
+
+Whenever the AI generates a new reply, we automatically add both the user's question and the AI's response to the chat history and clear the prompt.
+
+**Dependency Array:**
+
+- `[]` – Runs only after the initial render.
+- `[reply]` – Runs after the initial render and whenever `reply` changes.
+- No dependency array – Runs after every render.
