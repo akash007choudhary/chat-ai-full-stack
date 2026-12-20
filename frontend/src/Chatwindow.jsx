@@ -1,61 +1,95 @@
 import "./Chatwindow.css";
 import Chat from "./Chat";
 import { Mycontext } from "./Mycontext";
-import { useContext , useState,useEffect } from "react";
+import { useContext, useState, useEffect } from "react";
 import { HashLoader } from "react-spinners";
 
-
-
 function Chatwindow() {
- 
-  const { prompt, setprompt, reply, setreply, currthreadId, setcurrthreadId,loading ,setLoading,prevChats, setPrevChats} =
-    useContext(Mycontext);
+  const {
+    prompt,
+    setprompt,
+    reply,
+    setreply,
+    currthreadId,
+    setcurrthreadId,
+    loading,
+    setLoading,
+    prevChats,
+    setPrevChats,
+  } = useContext(Mycontext);
+   const [isOpen, setIsOpen] = useState(false);
 
   const getreply = async () => {
+    const userMessage = prompt;
+
+    if (!userMessage.trim()) return;
+
+    setPrevChats((prevChats) => [
+      ...prevChats,
+      {
+        role: "user",
+        content: userMessage,
+      },
+    ]);
+
+    setprompt("");
+
     const options = {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        message: prompt,
+        message: userMessage,
         threadId: currthreadId,
       }),
     };
+
     setLoading(true);
+
     try {
       const response = await fetch("http://localhost:3000/api/chat", options);
       const data = await response.json();
 
       setreply(data.reply);
 
+      setPrevChats((prevChats) => [
+        ...prevChats,
+        {
+          role: "assistant",
+          content: data.reply,
+        },
+      ]);
+
       console.log(data);
     } catch (err) {
       console.log(err);
-    } finally{
+    } finally {
       setLoading(false);
     }
-    
   };
 
+  // append new chat to previous chat
+  useEffect(() => {
+    if (prompt && reply) {
+      setPrevChats((prevChats) => [
+        ...prevChats,
+        {
+          role: "user",
+          content: prompt,
+        },
+        {
+          role: "assistant",
+          content: reply,
+        },
+      ]);
+    }
 
-// append new chat to previous chat 
- useEffect(() => {
-        if(prompt && reply) {
-            setPrevChats(prevChats => (
-                [...prevChats, {
-                    role: "user",
-                    content: prompt
-                },{
-                    role: "assistant",
-                    content: reply
-                }]
-            ));
-        }
-
-        setprompt("");
-    }, [reply]);
-
+    setprompt("");
+  }, [reply]);
+   const handleProfileClick = () => {
+        setIsOpen(!isOpen);
+    }
 
   return (
     <div className="chatWindow">
@@ -63,12 +97,25 @@ function Chatwindow() {
         <span>
           SigmaGPT <i className="fa-solid fa-chevron-down"></i>
         </span>
-        <div className="userIconDiv">
+        <div className="userIconDiv"  onClick={handleProfileClick}>
           <span className="userIcon">
             <i className="fa-solid fa-user"></i>
           </span>
         </div>
       </div>
+      {isOpen && (
+        <div className="dropDown">
+          <div className="dropDownItem">
+            <i class="fa-solid fa-gear"></i> Settings
+          </div>
+          <div className="dropDownItem">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Upgrade plan
+          </div>
+          <div className="dropDownItem">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+          </div>
+        </div>
+      )}
 
       {loading && <HashLoader color="#36d7b7" />}
       <Chat />
@@ -82,7 +129,7 @@ function Chatwindow() {
             onChange={(e) => {
               setprompt(e.target.value);
             }}
-            onKeyDown={(e) => e.key==='Enter'? getreply():""}
+            onKeyDown={(e) => (e.key === "Enter" ? getreply() : "")}
           />
           <div id="submit" onClick={getreply}>
             <i className="fa-solid fa-paper-plane"></i>
@@ -98,6 +145,3 @@ function Chatwindow() {
 }
 
 export default Chatwindow;
-
-
-
