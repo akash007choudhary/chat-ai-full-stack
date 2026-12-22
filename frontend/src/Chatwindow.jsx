@@ -34,8 +34,10 @@ function Chatwindow() {
 
     setprompt("");
 
+    // "Include cookies when communicating with this backend, subject to cookie and browser security rules."
     const options = {
       method: "POST",
+      credentials:"include",
       headers: {
         "Content-Type": "application/json",
       },

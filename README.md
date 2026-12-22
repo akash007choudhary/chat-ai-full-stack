@@ -231,9 +231,6 @@ Whenever the AI generates a new reply, we automatically add both the user's ques
 - `[reply]` – Runs after the initial render and whenever `reply` changes.
 - No dependency array – Runs after every render.
 
-
-
-
 # Sidebar Component – Chat History Management
 
 ## 1. Overview
@@ -964,3 +961,14 @@ The most important connection is:
 React State → Fetch API → Express Route → MongoDB → Express Response → React State → UI Update.
 
 This is the complete flow behind your Sidebar.
+
+
+
+
+
+### Dynamic Chat Sorting
+
+- Automatically sorts conversations based on their last updated date and time.
+- Recently active conversations are moved to the top of the sidebar.
+- Uses JavaScript's `.sort()` method in descending order (`b - a`) to display the newest conversations first.
+- Keeps chat history organized and easily accessible.

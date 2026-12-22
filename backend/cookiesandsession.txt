@@ -1,0 +1,91 @@
+Here are your notes, corrected and organized in simple language.
+
+## 1. Why do we need Cookies and Sessions?
+
+- Whenever a user sends a request to the server, the server needs to know **who is making the request**.
+- It needs proof that the user is already authenticated (logged in).
+- Asking the user to log in again for every new operation would be inconvenient.
+- Therefore, we use **Cookies and Sessions** to remember the user's login.
+
+### How does it work?
+
+1. User logs in for the first time.
+2. Server verifies the user's identity.
+3. Server creates a unique session ID (a string).
+4. This session ID is sent to the browser through a cookie.
+5. Whenever the user sends another request, the browser automatically sends that cookie along.
+6. Server checks the session ID and recognizes the user.
+
+**Result:** The user doesn't need to log in again for every request.
+
+**Remember:**
+- Session → Stores login information on the server.
+- Cookie → Stores the session ID in the browser.
+- Cookie automatically travels with matching requests to the server.
+
+
+
+## 2. How to Set Cookies in Express.js
+
+We use `res.cookie()` to store a cookie in the user's browser.
+
+### Syntax:
+SET KRNE KE LIYE RES USE HOGA READ KRNE KE LIYE REQ;
+
+```javascript
+res.cookie("token", token, {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+    maxAge: 7 * 24 * 60 * 60 * 1000
+});
+```
+
+### Meaning of Properties:
+
+| Property | Meaning |
+|---|---|
+| `token` | Name of the cookie |
+| `httpOnly: true` | JavaScript cannot access the cookie |
+| `secure: false` | Allows HTTP connections (development only) |
+| `sameSite: "lax"` | Provides some CSRF protection |
+| `maxAge` | Cookie expires after 7 days |
+
+### How does a Cookie Work?
+
+1. Server sends a cookie to the browser after successful login.
+2. Browser stores the cookie.
+3. Whenever the browser sends a request to a matching route/domain/path, it automatically attaches the cookie.
+4. Server receives the cookie and can verify the JWT stored inside it.
+
+**Important points:**
+
+- Cookies are stored in the browser.
+- Cookies are automatically sent with matching requests.
+- Cookies are not necessarily sent to every route or domain. Their domain, path and security settings determine where they are sent.
+- `httpOnly: true` prevents JavaScript from directly reading the cookie.
+
+### Remember:
+
+**JWT = Contains user identification information.**
+
+**Cookie = Stores JWT in the browser and sends it automatically with matching requests.**
+
+
+
+
+
+
+
+
+
+
+
+### so we need a package called cookieparser to parse cookie 
+const cookieparser == require("cookie-parser);
+app.use(cookieparser());
+
+then we can clog(req.cookie);
+
+
+

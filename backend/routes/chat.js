@@ -2,13 +2,16 @@ const express = require("express");
 const router = express.Router();
 const { askAI } = require("../utils/askAI");
 const { Thread } = require("../models/threads");
+const auth = require("../middleware/auth");
 
-router.post("/test", async (req, res) => {
+router.post("/test", auth, async (req, res) => {
   try {
     const thread = new Thread({
       threadId: "absxcbxzzbs",
-      title: "testing the route ",
+      userId: req.userId,
+      title: "testing the route",
     });
+
     const response = await thread.save();
     res.send(response);
   } catch (err) {
@@ -16,11 +19,12 @@ router.post("/test", async (req, res) => {
     res.status(500).json({ error: "failed to save in db" });
   }
 });
-
 // get all threads
-router.get("/thread", async (req, res) => {
+router.get("/thread", auth, async (req, res) => {
   try {
-    const threads = await Thread.find({}).sort({ updatedat: -1 });
+    const threads = await Thread.find({ userId: req.userId }).sort({
+      updatedAt: -1,
+    });
     // descednig order of updated at
     res.json(threads);
   } catch (err) {
@@ -30,25 +34,29 @@ router.get("/thread", async (req, res) => {
 });
 
 // route to get a single thread ka mssage
-router.get("/thread/:threadId", async (req, res) => {
+router.get("/thread/:threadId", auth, async (req, res) => {
   const { threadId } = req.params;
   try {
-    const thread = await Thread.findOne({ threadId });
+    const thread = await Thread.findOne({
+      threadId: threadId,
+      userId: req.userId,
+    });
 
     if (!thread) {
-      res.status(404).json({ error: "thread not found " });
+      return res.status(404).json({ error: "thread not found " });
     }
     res.json(thread.messages);
   } catch (error) {
     console.log(error);
-    res.send(500).json({ error: "thread not found " });
+    res.status(500).json({ error: "thread not found " });
   }
 });
 
-router.delete("/thread/:threadId", async (req, res) => {
+router.delete("/thread/:threadId", auth, async (req, res) => {
   try {
     const deletedThread = await Thread.findOneAndDelete({
       threadId: req.params.threadId,
+      userId: req.userId,
     });
 
     if (!deletedThread) {
@@ -63,7 +71,7 @@ router.delete("/thread/:threadId", async (req, res) => {
 });
 
 // curcial route
-router.post("/chat", async (req, res) => {
+router.post("/chat", auth, async (req, res) => {
   const { threadId, message } = req.body;
 
   if (!threadId || !message) {
@@ -71,12 +79,20 @@ router.post("/chat", async (req, res) => {
   }
 
   try {
-    let thread = await Thread.findOne({ threadId });
+    let thread = await Thread.findOne({ threadId, userId: req.userId });
 
     if (!thread) {
+      // Check whether this thread ID already belongs to someone else
+      const existingThread = await Thread.findOne({ threadId });
+      if (existingThread) {
+        return res.status(403).json({
+          error: "You cannot access this conversation",
+        });
+      }
       // create a new thread in DB
       thread = new Thread({
         threadId,
+        userId: req.userId,
         title: message,
         messages: [{ role: "user", content: message }],
       });
@@ -97,6 +113,5 @@ router.post("/chat", async (req, res) => {
     res.status(500).json({ error: "something went wrong" });
   }
 });
-
 
 module.exports = router;

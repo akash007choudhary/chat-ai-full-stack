@@ -1,0 +1,29 @@
+## 3. Password Hashing (bcrypt)
+
+- We never store passwords directly in MongoDB.
+- We use **bcrypt** to hash passwords before storing them.
+- Hashing is a one-way process, meaning we cannot decrypt a hashed password to get the original password.
+- During login, we compare the entered password with the stored hash using `bcrypt.compare()`.
+
+### How it works:
+
+1. Signup → Password is hashed using `bcrypt.hash()` and stored in MongoDB.
+2. Login → User enters their password.
+3. `bcrypt.compare()` compares the entered password with the stored hash.
+4. If they match → Allow login.
+5. If they don't match → Reject login.
+
+### Example:
+
+```javascript
+// Signup
+const hashedPassword = await bcrypt.hash(password, 10);
+
+// Login
+const isMatch = await bcrypt.compare(password, user.password);
+```
+
+**Remember:**
+- `bcrypt.hash()` → Creates password hash.
+- `bcrypt.compare()` → Checks password against stored hash.
+- We never decrypt passwords. We compare them.

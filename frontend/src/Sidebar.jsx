@@ -22,14 +22,30 @@ function Sidebar() {
 
   const getAllThreads = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/thread");
+      const response = await fetch("http://localhost:3000/api/thread", {
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch threads. Please login.");
+      }
       const res = await response.json();
-      console.log("Fetched Threads:", res);
+      if (!Array.isArray(res)) {
+        throw new Error("Invalid threads response");
+      }
+      // console.log("Fetched Threads:", res);
       const filteredData = res.map((thread) => ({
         threadId: thread.threadId,
         title: thread.title,
+        updatedAt: thread.updatedAt,
       }));
-      console.log("Filtered Threads:", filteredData);
+      filteredData.sort((a, b) => {
+        return (
+          new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+        );
+      });
+
+      // console.log("Filtered Threads:", filteredData);
       setAllThreads(filteredData);
     } catch (err) {
       console.log(err);
@@ -38,7 +54,7 @@ function Sidebar() {
 
   useEffect(() => {
     getAllThreads();
-  }, [currthreadId]);
+  }, [currthreadId, reply]);
 
   const createNewChat = () => {
     setNewChat(true);
@@ -54,7 +70,13 @@ function Sidebar() {
     try {
       const response = await fetch(
         `http://localhost:3000/api/thread/${newThreadId}`,
+        {
+          credentials: "include",
+        },
       );
+      if (!response.ok) {
+        throw new Error("Failed to fetch conversation");
+      }
       const res = await response.json();
 
       console.log(res);
@@ -70,8 +92,11 @@ function Sidebar() {
     try {
       const response = await fetch(
         `http://localhost:3000/api/thread/${threadId}`,
-        { method: "DELETE" },
+        { method: "DELETE", credentials: "include" },
       );
+      if (!response.ok) {
+        throw new Error("Failed to delete conversation");
+      }
 
       const res = await response.json();
       console.log(res);
@@ -103,7 +128,8 @@ function Sidebar() {
         {allThreads.map((thread) => (
           <li
             key={thread.threadId}
-            onClick={() => changeThread(thread.threadId)}className={thread.threadId===currthreadId? "highlighted":""}
+            onClick={() => changeThread(thread.threadId)}
+            className={thread.threadId === currthreadId ? "highlighted" : ""}
           >
             <span className="threadTitle">
               {thread.title.split(" ").length > 3
