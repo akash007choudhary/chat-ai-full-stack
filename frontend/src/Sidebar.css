@@ -1,6 +1,6 @@
 .sidebar {
-    background-color: #171717;
-    color: #b4b4b4;
+    background-color:  #211b2b;
+    color: #c8bfce;
     height: 100vh;
     width: 320px;
     display: flex;
@@ -8,20 +8,27 @@
     overflow: hidden;
     flex-direction: 0;
     justify-content: space-between;
+     border-right: 1px solid #332a3d;
 }
 
-
-button {
+ .sidebar button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 10px;
-    padding: 10px;
-    border-radius: 5px;
+    margin: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
     background-color: transparent;
-    border: solid 0.5px rgba(255, 255, 255, 0.5);
+    border: 1px solid #51445e;
+    color: #f8f5ef;
     cursor: pointer;
     flex-shrink: 0;
+    transition: 0.3s;
+}
+
+.sidebar button:hover {
+    background-color: rgba(139, 101, 197, 0.18);
+    border-color: #8b65c5;
 }
 .sidebar span {
     cursor: pointer;
@@ -70,28 +77,30 @@ button:hover {
 .history li {
     list-style-type: none;
     cursor: pointer;
-    padding: 2px 5px;
-    margin-bottom: 0.3rem;
+    padding: 12px 10px;
+    margin-bottom: 5px;
     font-size: 14px;
-    border: solid 10px transparent;
+    border: 1px solid transparent;
     position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    border-radius: 9px;
+    transition: 0.2s;
 }
-
 .history li:hover {
-    background-color: rgba(180, 180, 180, 0.05);
+    background-color: rgba(139, 101, 197, 0.15);
     border-radius: 10px;
 }
 
-.sign {
-    padding: 10px;
+ .sign {
+    padding: 18px 10px;
     margin: 10px;
     font-size: 14px;
     text-align: center;
-    border-top: solid 0.25px rgba(255, 255, 255, 0.5);
+    color: #a49bac;
+    border-top: 1px solid #443a50;
     flex-shrink: 0;
 }
 
@@ -111,6 +120,7 @@ button:hover {
 }
 
 .highlighted {
-    background-color: rgba(180, 180, 180, 0.05);
+    background-color: rgba(255, 119, 94, 0.12);
+    border: 1px solid rgba(255, 119, 94, 0.25);
     border-radius: 10px;
 }

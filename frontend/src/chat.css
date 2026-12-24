@@ -3,15 +3,14 @@
     max-width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1.5rem;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     padding: 2rem 8rem;
     box-sizing: border-box;
-
     scrollbar-width: thin;
-    scrollbar-color: #555 transparent;
+    scrollbar-color: #51445e transparent;
 }
 
 
@@ -26,22 +25,27 @@
     text-align: left;
     font-size: 0.9rem;
     align-self: flex-start;
+    color: #e6e0eb;
+    line-height: 1.7;
+    max-width: 850px;
 }
 
 .userMessage {
-    background-color: #323232;
-    padding: 10px 20px;
-    border-radius: 14px;
+    background-color: #393044;
+    color: #f8f5ef;
+    padding: 12px 18px;
+    border-radius: 16px 16px 4px 16px;
     margin-left: 0;
-    max-width: 500px;
+    max-width: 550px;
     width: fit-content;
+    line-height: 1.6;
+    border: 1px solid #51445e;
 }
-
 .hljs {
-    border-radius: 14px !important;
+    border-radius: 12px !important;
 }
 
 pre {
     white-space: pre-wrap;
+    border-radius: 12px;
 }
-

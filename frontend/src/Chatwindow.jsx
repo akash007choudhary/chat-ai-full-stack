@@ -5,11 +5,12 @@ import { AuthContext } from "./AuthContext";
 import { useContext, useState, useEffect } from "react";
 import { HashLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
-
+// import { AuthContext } from "AuthContext";
 
 function Chatwindow() {
   const { setUser } = useContext(AuthContext);
   const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
   const {
     prompt,
     setprompt,
@@ -120,12 +121,16 @@ function Chatwindow() {
         </span>
         <div className="userIconDiv" onClick={handleProfileClick}>
           <span className="userIcon">
-            <i className="fa-solid fa-user"></i>
+            {user?.profilePicture ? (
+              <img src={user.profilePicture} alt="Profile" />
+            ) : (
+              <i className="fa-solid fa-user"></i>
+            )}
           </span>
         </div>
       </div>
       {isOpen && (
-        <div className="dropDown">
+        <div className="dropDown" onMouseLeave={() => setIsOpen(false)}>
           <div className="dropDownItem">
             <i class="fa-solid fa-gear"></i> Settings
           </div>

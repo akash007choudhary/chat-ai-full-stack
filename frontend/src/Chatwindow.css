@@ -1,5 +1,5 @@
 .chatWindow {
-    background-color: #212121;
+    background-color: #191720;
     height: 100vh;
     width: 100%;
     display: flex;
@@ -8,6 +8,7 @@
     align-items: center;
     overflow-y: hidden;
     text-align: center;
+    color: #f8f5ef;
 }
 
 /* navbar */
@@ -28,14 +29,22 @@
 }
 
 .userIcon {
-    background-color: #339cff;
-    height: 25px;
-    width: 25px;
+    height: 38px;
+    width: 38px;
     border-radius: 50%;
+    overflow: hidden;
+    background-color: #8b65c5;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+}
+
+.userIcon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 /* chat input */
@@ -48,7 +57,7 @@
 }
 
 .inputBox {
-    width: 100%;
+    width: 90%;
     position: relative;
     max-width: 700px;
     display: flex;
@@ -56,23 +65,29 @@
     align-items: center;
 }
 
-input {
+
+.inputBox input {
     width: 100%;
-    border: none;
-    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid #393342;
+    background-color: #292431;
+    color: #f8f5ef;
     padding: 20px;
-    font-size: 0.8rem;
-    border-radius: 14px;
-    box-shadow: rgba(0, 0, 0, 0.05) 0 54px 55px,
-                rgba(0, 0, 0, 0.05) 0 -12px 30px,
-                rgba(0, 0, 0, 0.05) 0 4px 6px,
-                rgba(0, 0, 0, 0.05) 0 12px 3px,
-                rgba(0, 0, 0, 0.05) 0 -3px 5px;
+    font-size: 0.9rem;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
 }
 
-input:focus {
+.inputBox input:focus {
     outline: none;
+    border-color: #8b65c5;
+    box-shadow: 0 0 12px rgba(139, 101, 197, 0.2);
 }
+
+.inputBox input::placeholder {
+    color: #a49bac;
+}
+
 
 #submit {
     cursor: pointer;
@@ -80,14 +95,17 @@ input:focus {
     width: 35px;
     font-size: 20px;
     position: absolute;
-    right: 15px;
+    right: 12px;
+    color: #ff775e;
     display: flex;
+    transition: 0.3s;
     align-items: center;
     justify-content: center;
 }
 
 #submit i:hover {
-    color: #fff;
+    color: #ff9b85;
+    transform: scale(1.1);
 }
 
 .info {
@@ -103,13 +121,13 @@ input:focus {
     top: 4rem;
     right: 4rem;
     width: 150px;
-
-    background-color: #323232;
+    background-color: #292431;
+     border: 1px solid #443a50;
     padding: 0.3rem 0.5rem;
-    border-radius: 6px;
+    border-radius: 10px;
     text-align: left;
     z-index: 1000;
-    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 .dropDownItem {
