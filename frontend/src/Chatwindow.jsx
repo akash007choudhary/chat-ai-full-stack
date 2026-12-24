@@ -1,10 +1,15 @@
 import "./Chatwindow.css";
 import Chat from "./Chat";
 import { Mycontext } from "./Mycontext";
+import { AuthContext } from "./AuthContext";
 import { useContext, useState, useEffect } from "react";
 import { HashLoader } from "react-spinners";
+import { useNavigate } from "react-router-dom";
+
 
 function Chatwindow() {
+  const { setUser } = useContext(AuthContext);
+  const navigate = useNavigate();
   const {
     prompt,
     setprompt,
@@ -17,7 +22,7 @@ function Chatwindow() {
     prevChats,
     setPrevChats,
   } = useContext(Mycontext);
-   const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const getreply = async () => {
     const userMessage = prompt;
@@ -37,7 +42,7 @@ function Chatwindow() {
     // "Include cookies when communicating with this backend, subject to cookie and browser security rules."
     const options = {
       method: "POST",
-      credentials:"include",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
@@ -89,9 +94,23 @@ function Chatwindow() {
 
     setprompt("");
   }, [reply]);
-   const handleProfileClick = () => {
-        setIsOpen(!isOpen);
+  const handleProfileClick = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch("http://localhost:3000/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      setUser(null);
+      navigate("/login");
+    } catch (err) {
+      console.log("Logout failed:", err);
     }
+  };
 
   return (
     <div className="chatWindow">
@@ -99,7 +118,7 @@ function Chatwindow() {
         <span>
           SigmaGPT <i className="fa-solid fa-chevron-down"></i>
         </span>
-        <div className="userIconDiv"  onClick={handleProfileClick}>
+        <div className="userIconDiv" onClick={handleProfileClick}>
           <span className="userIcon">
             <i className="fa-solid fa-user"></i>
           </span>
@@ -113,7 +132,7 @@ function Chatwindow() {
           <div className="dropDownItem">
             <i class="fa-solid fa-cloud-arrow-up"></i> Upgrade plan
           </div>
-          <div className="dropDownItem">
+          <div className="dropDownItem" onClick={handleLogout}>
             <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
           </div>
         </div>

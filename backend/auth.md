@@ -372,21 +372,6 @@ Through this implementation, I aim to understand:
 - How to implement user-specific database access.
 - How to secure personal chat histories.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### Cross-Origin Requests (CORS)
 
 A cross-origin request occurs when a frontend communicates with a backend running on a different origin (different protocol, domain, or port).
@@ -423,3 +408,454 @@ fetch(url, {
 - `credentials: "include"` tells the browser to include cookies in cross-origin fetch requests.
 
 **Note:** Different origins do not always mean different sites. For example, two localhost URLs with different ports are cross-origin but generally same-site.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# 🔐 Authentication System – SigmaGPT
+
+SigmaGPT implements a secure authentication system that allows users to create accounts, log in, log out, and access their personal AI conversations.
+
+The authentication system supports both traditional email/password authentication and Google OAuth.
+
+## 🚀 Features Implemented
+
+### 1. User Registration (Signup)
+
+Users can create a new account by providing:
+
+- Full Name
+- Email Address
+- Password
+- Confirm Password
+
+**Implementation:**
+
+- React state management using `useState`.
+- Form submission handled using `handleSignup()`.
+- Password and confirm password validation.
+- Backend API communication using `fetch()`.
+- User information stored in MongoDB.
+- Automatic login after successful registration, if the backend returns the authenticated user.
+
+**Important code:**
+
+```jsx
+const [name, setName] = useState("");
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const [confirmPassword, setConfirmPassword] = useState("");
+```
+
+Password validation:
+
+```jsx
+if (password !== confirmPassword) {
+    setError("Passwords do not match");
+    return;
+}
+```
+
+Signup API request:
+
+```jsx
+const response = await fetch(
+    "http://localhost:3000/api/auth/signup",
+    {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            name,
+            email,
+            password,
+        }),
+    }
+);
+```
+
+### 2. User Login
+
+Existing users can authenticate using their registered email and password.
+
+**Implementation:**
+
+- Email and password managed using React state.
+- Login request sent to the Express backend.
+- Backend validates user credentials.
+- JWT authentication cookie is used for maintaining authentication.
+- AuthContext updates the logged-in user's state.
+
+**Important code:**
+
+```jsx
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const [loading, setLoading] = useState(false);
+const [error, setError] = useState("");
+```
+
+Login API request:
+
+```jsx
+const response = await fetch(
+    "http://localhost:3000/api/auth/login",
+    {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            email,
+            password,
+        }),
+    }
+);
+```
+
+After successful authentication:
+
+```jsx
+setUser(data.user);
+```
+
+This updates the authentication context and allows the application to display the user's chat interface.
+
+### 3. Google OAuth Authentication
+
+SigmaGPT also supports Google authentication.
+
+Users can sign in or register through their Google accounts without manually entering their credentials into the application.
+
+**Implementation:**
+
+```jsx
+const handleGoogleLogin = () => {
+    window.location.href =
+        "http://localhost:3000/api/auth/google";
+};
+```
+
+**Authentication flow:**
+
+1. User clicks Continue with Google.
+2. Browser redirects to the backend Google authentication route.
+3. Passport.js handles Google OAuth authentication.
+4. Google authenticates the user.
+5. Backend processes the authentication callback.
+6. JWT is generated and returned through the authentication cookie.
+7. User is redirected into the application.
+
+### 4. JWT Authentication
+
+JSON Web Token (JWT) is used to maintain authenticated user sessions.
+
+JWT consists of three parts:
+
+- Header – Contains token type and signing algorithm.
+- Payload – Contains user-related claims.
+- Signature – Verifies token authenticity.
+
+**Authentication flow:**
+
+```text
+User Login
+    |
+    v
+Backend Validates Credentials
+    |
+    v
+JWT Generated
+    |
+    v
+JWT Stored in HTTP-only Cookie
+    |
+    v
+Browser Sends Cookie with Requests
+    |
+    v
+Backend Verifies JWT
+    |
+    v
+Protected Resources Accessible
+```
+
+**Important implementation details:**
+
+- `credentials: "include"` allows cookies to be sent with cross-origin fetch requests.
+- HTTP-only cookies help prevent JavaScript from directly accessing the authentication token.
+- JWT verification allows the backend to identify authenticated users.
+
+### 5. Authentication Context (AuthContext)
+
+React Context API is used to manage authentication state globally.
+
+Instead of passing user information through multiple components, AuthContext makes authentication data available throughout the application.
+
+**Important code:**
+
+```jsx
+const { user, setUser } = useContext(AuthContext);
+```
+
+The application uses:
+
+- `user` – Stores the currently authenticated user.
+- `setUser` – Updates authentication state.
+- `authLoading` – Tracks the initial authentication check.
+
+This helps different components identify whether a user is logged in.
+
+### 6. Authentication Persistence
+
+When the application starts, it checks whether the user already has a valid authentication session.
+
+The frontend communicates with:
+
+```text
+GET /api/auth/me
+```
+
+The backend verifies the authentication cookie and returns the authenticated user's information.
+
+This allows users to remain logged in even after refreshing the browser, as long as their authentication session remains valid.
+
+### 7. Logout Functionality
+
+Users can securely log out of their accounts.
+
+**API endpoint:**
+
+```text
+POST /api/auth/logout
+```
+
+The frontend sends a request with:
+
+```jsx
+fetch("http://localhost:3000/api/auth/logout", {
+    method: "POST",
+    credentials: "include"
+});
+```
+
+The backend clears the authentication cookie, ending the authenticated session.
+
+### 8. Password Visibility Toggle
+
+Login and Signup forms include an eye icon that allows users to show or hide their passwords.
+
+**Implementation using React state:**
+
+```jsx
+const [showPassword, setShowPassword] = useState(false);
+```
+
+Password input:
+
+```jsx
+<input
+    type={showPassword ? "text" : "password"}
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+/>
+```
+
+Toggle button:
+
+```jsx
+<span onClick={() => setShowPassword(!showPassword)}>
+    <i className={
+        showPassword
+            ? "fa-solid fa-eye-slash"
+            : "fa-solid fa-eye"
+    }></i>
+</span>
+```
+
+The same functionality is implemented separately for the confirm password field.
+
+### 9. React Router Navigation
+
+React Router DOM manages navigation between Login, Signup, and the main application.
+
+**Important imports:**
+
+```jsx
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from "react-router-dom";
+```
+
+Example routes:
+
+```jsx
+<Routes>
+    <Route
+        path="/login"
+        element={user ? <Navigate to="/" /> : <Login />}
+    />
+
+    <Route
+        path="/signup"
+        element={user ? <Navigate to="/" /> : <Signup />}
+    />
+
+    <Route
+        path="/"
+        element={
+            user ? <ChatApplication /> : <Navigate to="/login" />
+        }
+    />
+</Routes>
+```
+
+**Important concepts:**
+
+- `BrowserRouter` enables client-side routing.
+- `Routes` contains application routes.
+- `Route` maps URLs to React components.
+- `useNavigate()` allows navigation programmatically.
+- `Navigate` redirects users based on authentication status.
+
+### 10. Form Validation and Error Handling
+
+The authentication forms include basic client-side validation and API error handling.
+
+Implemented features:
+
+- Required field validation.
+- Email input validation through HTML input types.
+- Password confirmation validation.
+- Error messages for failed authentication.
+- Loading indicators during API requests.
+- Network error handling using `try-catch-finally`.
+
+Example:
+
+```jsx
+try {
+    // API request
+
+} catch (err) {
+    console.log(err);
+    setError("Unable to connect to server");
+
+} finally {
+    setLoading(false);
+}
+```
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology       | Purpose                        |
+| ---------------- | ------------------------------ |
+| React.js         | Login and Signup interfaces    |
+| React Hooks      | State and component management |
+| Context API      | Global authentication state    |
+| React Router DOM | Page navigation                |
+| Node.js          | Backend runtime                |
+| Express.js       | Authentication API routes      |
+| MongoDB          | User data storage              |
+| Mongoose         | MongoDB object modelling       |
+| JWT              | Token-based authentication     |
+| Passport.js      | Google OAuth integration       |
+| Google OAuth 2.0 | Google account authentication  |
+| CSS              | Authentication page styling    |
+| Font Awesome     | Password visibility icons      |
+
+---
+
+## 🔄 Overall Authentication Architecture
+
+```text
+             REACT FRONTEND
+                   |
+          ---------------------
+          |                   |
+       Login.jsx           Signup.jsx
+          |                   |
+          ---------------------
+                   |
+              AuthContext
+                   |
+              React Router
+                   |
+                   v
+             EXPRESS BACKEND
+                   |
+          ---------------------
+          |                   |
+      Auth Routes       Google OAuth
+          |                   |
+          |               Passport.js
+          |                   |
+          ---------------------
+                   |
+             JWT Generation
+                   |
+             HTTP-only Cookie
+                   |
+                   v
+                MongoDB
+                   |
+             User Collection
+```
+
+---
+
+## 🎯 Key Learning Outcomes
+
+Through implementing authentication in SigmaGPT, I gained practical experience with:
+
+1. Building authentication interfaces using React.
+2. Managing application-wide state using Context API.
+3. Implementing REST API communication.
+4. Understanding JWT-based authentication.
+5. Working with HTTP cookies and browser credentials.
+6. Integrating Google OAuth using Passport.js.
+7. Implementing protected routes using React Router.
+8. Managing user registration and login.
+9. Handling authentication errors and loading states.
+10. Connecting frontend authentication with a MongoDB-backed application.
+
+---
+
+## 🔒 Security Considerations
+
+- Authentication tokens are maintained using HTTP-only cookies.
+- Passwords should be securely hashed before database storage.
+- Backend authentication middleware should verify JWTs before granting access to protected resources.
+- User-specific database operations must verify ownership.
+- Production deployment should use HTTPS and appropriately configured cookie settings.
+- Authentication endpoints should have rate limiting and input validation.
+
+---
+
+**Project:** SigmaGPT – AI-Powered Conversational Assistant
+
+**Module:** User Authentication and Authorization
+
+**Status:** Implemented and tested locally.
