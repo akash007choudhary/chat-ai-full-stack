@@ -1,6 +1,6 @@
 import "./Chat.css";
 import React, { useContext, useState, useEffect } from "react";
-import { Mycontext } from "./Mycontext";
+import { Mycontext } from "../../context/Mycontext.jsx";
 import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";

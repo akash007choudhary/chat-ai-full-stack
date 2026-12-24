@@ -1,43 +1,31 @@
 import { useState, useContext } from "react";
-import { AuthContext } from "./AuthContext";
+import { AuthContext } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
-function Signup() {
+function Login() {
+  const [showPassword, setShowPassword] = useState(false);
   const { setUser } = useContext(AuthContext);
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // SIGNUP FUNCTION
-  const handleSignup = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
     setError("");
-
-    if (password !== confirmPassword) {
-      setError("Passwords do not match");
-      return;
-    }
-
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/signup", {
+      const response = await fetch("http://localhost:3000/api/auth/login", {
         method: "POST",
         credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name,
           email,
           password,
         }),
@@ -46,16 +34,11 @@ function Signup() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || "Signup failed");
+        setError(data.message || "Login failed");
         return;
       }
 
-      if (data.user) {
-        setUser(data.user);
-        navigate("/");
-      } else {
-        navigate("/login");
-      }
+      setUser(data.user);
     } catch (err) {
       console.log(err);
       setError("Unable to connect to server");
@@ -64,12 +47,9 @@ function Signup() {
     }
   };
 
-  // GOOGLE SIGNUP
-  const handleGoogleSignup = () => {
+  const handleGoogleLogin = () => {
     window.location.href = "http://localhost:3000/api/auth/google";
   };
-
-  // MOUSE FOLLOWING CIRCLE
   const handleMouseMove = (e) => {
     const circle = e.currentTarget.querySelector(".circleThree");
 
@@ -95,23 +75,18 @@ function Signup() {
 
   return (
     <div className="loginPage">
-      {/* LEFT SECTION - SAME AS LOGIN */}
-
       <div
         className="loginLeft"
         onPointerMove={handleMouseMove}
         onPointerLeave={handleMouseLeave}
       >
         {/* LOGO */}
-
         <div className="loginBrand">
           <span className="brandIcon">Σ</span>
-
           <span>SigmaGPT</span>
         </div>
 
         {/* HEADING */}
-
         <div className="loginContent">
           <p className="eyebrow">YOUR SPACE TO THINK BIGGER</p>
 
@@ -127,11 +102,9 @@ function Signup() {
           </p>
         </div>
 
-        {/* ANIMATED CIRCLE */}
-
+        {/* CIRCLE - OUTSIDE LOGIN CONTENT */}
         <div className="loginDecoration">
           <div className="decorationCircle circleOne"></div>
-
           <div className="decorationCircle circleTwo"></div>
 
           <div className="decorationCircle circleThree">
@@ -140,25 +113,22 @@ function Signup() {
         </div>
 
         {/* FOOTER */}
-
         <p className="loginFooter">© 2026 SigmaGPT. Built for curious minds.</p>
       </div>
 
-      {/* RIGHT SECTION - SIGNUP FORM */}
+      <div className="loginRight">
+        <div className="loginFormContainer">
+          <p className="formEyebrow">WELCOME BACK</p>
 
-      <div className="loginRight signupRight">
-        <div className="loginFormContainer signupFormContainer ">
-          <p className="formEyebrow">GET STARTED</p>
+          <h2>Let's get you in.</h2>
 
-          <h2>Create Account</h2>
-
-          <p className="formSubtitle">Sign up to get started with SigmaGPT.</p>
-
-          {/* GOOGLE SIGNUP */}
+          <p className="formSubtitle">
+            Sign in to continue your conversations.
+          </p>
 
           <button
             className="googleLogin"
-            onClick={handleGoogleSignup}
+            onClick={handleGoogleLogin}
             type="button"
           >
             <i className="fa-brands fa-google"></i>
@@ -166,34 +136,21 @@ function Signup() {
           </button>
 
           <div className="formDivider">
-            <span>OR SIGN UP WITH EMAIL</span>
+            <span>OR CONTINUE WITH EMAIL</span>
           </div>
 
-          {/* SIGNUP FORM */}
-
-          <form onSubmit={handleSignup}>
-            <label>Full Name</label>
-
-            <input
-              type="text"
-              placeholder="Enter your full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
-
-            <label>Email Address</label>
+          <form onSubmit={handleLogin}>
+            <label>Email address</label>
 
             <input
               type="email"
-              placeholder="Enter your email"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
 
             <label>Password</label>
-
             <div className="passwordContainer">
               <input
                 type={showPassword ? "text" : "password"}
@@ -215,45 +172,17 @@ function Signup() {
               </span>
             </div>
 
-            <label>Confirm Password</label>
-
-            <div className="passwordContainer">
-              <input
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="Confirm your password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-              />
-
-              <span
-                className="passwordToggle"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                <i
-                  className={
-                    showConfirmPassword
-                      ? "fa-solid fa-eye-slash"
-                      : "fa-solid fa-eye"
-                  }
-                ></i>
-              </span>
-            </div>
-
             {error && <p className="loginError">{error}</p>}
 
             <button type="submit" className="loginButton" disabled={loading}>
-              {loading ? "Creating Account..." : "Create Account"}
-
+              {loading ? "Signing in..." : "Sign In"}
               <span>→</span>
             </button>
           </form>
 
-          {/* LOGIN NAVIGATION */}
-
           <p className="signupPrompt">
-            Already have an account?{" "}
-            <span onClick={() => navigate("/login")}>Sign in</span>
+            Don't have an account?{" "}
+            <span onClick={() => navigate("/signup")}>Sign up</span>
           </p>
         </div>
       </div>
@@ -261,4 +190,4 @@ function Signup() {
   );
 }
 
-export default Signup;
+export default Login;

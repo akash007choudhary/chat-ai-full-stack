@@ -1,6 +1,6 @@
 import "./Sidebar.css";
 import { useContext, useEffect } from "react";
-import { Mycontext } from "./Mycontext.jsx";
+import { Mycontext } from "../../context/Mycontext.jsx";
 import { v1 as uuidv1 } from "uuid";
 
 function Sidebar() {

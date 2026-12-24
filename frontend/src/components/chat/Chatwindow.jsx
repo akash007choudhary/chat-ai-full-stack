@@ -1,11 +1,10 @@
 import "./Chatwindow.css";
 import Chat from "./Chat";
-import { Mycontext } from "./Mycontext";
-import { AuthContext } from "./AuthContext";
+import { Mycontext } from "../../context/Mycontext";
+import { AuthContext } from "../../context/AuthContext";
 import { useContext, useState, useEffect } from "react";
 import { HashLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
-// import { AuthContext } from "AuthContext";
 
 function Chatwindow() {
   const { setUser } = useContext(AuthContext);
