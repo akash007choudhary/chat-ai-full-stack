@@ -9,6 +9,7 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     font-family: Arial, sans-serif;
     color: #222;
+    position: relative;
 }
 
 .dropZone {
@@ -87,6 +88,30 @@
     font-weight: 500;
 }
 
+
+.closeUpload {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px !important;
+    height: 28px;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    border: none;
+    color: #aaa;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.closeUpload:hover {
+    color: #333;
+}
+
+
 @media (max-width: 600px) {
     .documentUpload {
         margin: 15px auto;
@@ -97,3 +122,5 @@
         min-height: 180px;
     }
 }
+
+

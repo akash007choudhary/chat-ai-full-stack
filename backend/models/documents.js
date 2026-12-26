@@ -27,6 +27,17 @@ const documentSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    // totalPages: {
+    //     type: Number,
+    //     required: true
+    // },
+
+    pages: [
+        {
+            pageNumber: Number,
+            text: String
+        }
+    ],
 
     uploadedAt: {
         type: Date,

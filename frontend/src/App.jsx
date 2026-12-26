@@ -21,7 +21,7 @@ function App() {
   const [newChat, setNewChat] = useState(true);
   const [allThreads, setAllThreads] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
-
+const [documents, setDocuments] = useState([]);
   const providervalues = {
     prompt,
     setprompt,
@@ -39,6 +39,8 @@ function App() {
     setAllThreads,
     selectedDocument,
     setSelectedDocument,
+     documents,
+    setDocuments,
   };
   if (authLoading) {
     return <h2>Checking authentication...</h2>;

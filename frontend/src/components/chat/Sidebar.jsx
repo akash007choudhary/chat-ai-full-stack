@@ -4,9 +4,11 @@ import { Mycontext } from "../../context/Mycontext.jsx";
 import { v1 as uuidv1 } from "uuid";
 
 function Sidebar() {
-  const [documents, setDocuments] = useState([]);
+  
   const [showDocuments, setShowDocuments] = useState(false);
   const {
+    documents,
+setDocuments,
     prompt,
     setprompt,
     reply,

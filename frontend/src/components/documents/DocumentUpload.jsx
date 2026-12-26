@@ -1,13 +1,15 @@
 import { useState, useRef } from "react";
 import "./DocumentUpload.css";
-function DocumentUpload() {
+import { useContext } from "react";
+import { Mycontext } from "../../context/Mycontext";
+
+function DocumentUpload({ onClose }) {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [isDragging, setIsDragging] = useState(false);
-
   const fileInputRef = useRef(null);
-
+  const { setDocuments } = useContext(Mycontext);
   // Validate selected PDF
   const handleFile = (selectedFile) => {
     setMessage("");
@@ -66,7 +68,6 @@ function DocumentUpload() {
 
     try {
       const formData = new FormData();
-
       formData.append("document", file);
 
       const response = await fetch(
@@ -84,10 +85,23 @@ function DocumentUpload() {
         throw new Error(result.message || "Upload failed");
       }
 
+      // Fetch updated document list
+      const updatedResponse = await fetch(
+        "http://localhost:3000/api/documents",
+        {
+          credentials: "include",
+        },
+      );
+
+      const updatedData = await updatedResponse.json();
+
+      setDocuments(updatedData.documents);
+
       setMessage("PDF uploaded successfully!");
       setFile(null);
-
       fileInputRef.current.value = "";
+
+      onClose();
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -97,6 +111,9 @@ function DocumentUpload() {
 
   return (
     <div className="documentUpload">
+      <button className="closeUpload" onClick={onClose}>
+        <i className="fa-solid fa-xmark"></i>
+      </button>
       <div
         className={`dropZone ${isDragging ? "dragging" : ""}`}
         onDragOver={handleDragOver}

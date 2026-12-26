@@ -45,22 +45,22 @@
 
 ### Concepts to Learn
 
-- [ ] How PDF files store text.
-- [ ] Text-based PDF vs scanned PDF.
-- [ ] What is PDF parsing?
-- [ ] How page-wise text extraction works.
-- [ ] What is OCR? (Understand the concept; implementation later.)
+- [X] How PDF files store text.
+- [X] Text-based PDF vs scanned PDF.
+- [X] What is PDF parsing?
+- [X] How page-wise text extraction works.
+- [X] What is OCR? (Understand the concept; implementation later.)
 
 ### Implementation
 
-- [ ] Select and install a PDF parsing library.
-- [ ] Create pdfService.js.
-- [ ] Read uploaded PDF files.
-- [ ] Extract text from PDFs.
-- [ ] Preserve page numbers.
-- [ ] Handle empty PDFs.
-- [ ] Handle corrupted or unsupported PDFs.
-- [ ] Test extraction using different PDFs.
+- [X] Select and install a PDF parsing library.
+- [X] Create pdfService.js.
+- [X] Read uploaded PDF files.
+- [X] Extract text from PDFs.
+- [X] Preserve page numbers.
+- [X] Handle empty PDFs.
+- [X] Handle corrupted or unsupported PDFs.
+- [X] Test extraction using different PDFs.
 
 **Expected Result:** Extract readable text and page numbers from uploaded PDFs.
 
@@ -180,17 +180,17 @@
 
 ### Implementation
 
-- [ ] Add document upload section to SigmaGPT.
-- [ ] Display uploaded documents.
-- [ ] Show document processing status.
-- [ ] Add document selection functionality.
+- [X] Add document upload section to SigmaGPT.
+- [X] Display uploaded documents.
+- [X] Show document processing status.
+- [X] Add document selection functionality.
 - [ ] Add document chat functionality.
 - [ ] Connect document chat with RAG API.
 - [ ] Display AI-generated answers.
 - [ ] Display source page numbers.
 - [ ] Add loading indicators.
-- [ ] Handle API errors.
-- [ ] Maintain existing normal chat functionality.
+- [X] Handle API errors.
+- [X] Maintain existing normal chat functionality.
 
 **Expected Result:** Users can upload documents and interact with them through SigmaGPT.
 
@@ -248,11 +248,11 @@
 
 ### Testing
 
-- [ ] Test small PDF uploads.
-- [ ] Test large PDF uploads.
-- [ ] Test multiple PDF uploads.
-- [ ] Test empty PDFs.
-- [ ] Test corrupted PDFs.
+- [X] Test small PDF uploads.
+- [X] Test large PDF uploads.
+- [X] Test multiple PDF uploads.
+- [X] Test empty PDFs.
+- [X] Test corrupted PDFs.
 - [ ] Test questions with answers available in documents.
 - [ ] Test questions with answers unavailable in documents.
 - [ ] Test unrelated questions.
@@ -262,19 +262,6 @@
 - [ ] Test AI API failures.
 - [ ] Test MongoDB connection failures.
 
-### Documentation
-
-- [ ] Update project README.
-- [ ] Add RAG architecture diagram.
-- [ ] Document the ingestion pipeline.
-- [ ] Document the retrieval pipeline.
-- [ ] Document technologies and libraries.
-- [ ] Add screenshots of important features.
-- [ ] Document major technical challenges.
-
-**Expected Result:** Tested and documented RAG implementation.
-
----
 
 # FINAL RAG ARCHITECTURE
 
@@ -285,25 +272,6 @@ PDF Upload → Multer → PDF Extraction → Chunking → Embeddings → MongoDB
 ## 2. Retrieval and Generation
 
 User Question → Question Embedding → Vector Search → Relevant Chunks → Contextual Prompt → OpenRouter → AI Answer
-
----
-
-# IMPORTANT TECHNOLOGIES TO LEARN
-
-- [ ] Multer
-- [ ] PDF parsing library
-- [ ] Text chunking
-- [ ] Embedding models
-- [ ] Vector embeddings
-- [ ] Cosine similarity
-- [ ] MongoDB Atlas Vector Search
-- [ ] Retrieval-Augmented Generation
-- [ ] Prompt engineering
-- [ ] Context injection
-- [ ] OpenRouter API
-- [ ] JWT-based document security
-
----
 
 # COMPLETION CRITERIA
 

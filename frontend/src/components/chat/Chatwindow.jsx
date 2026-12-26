@@ -5,11 +5,13 @@ import { AuthContext } from "../../context/AuthContext";
 import { useContext, useState, useEffect } from "react";
 import { HashLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
+import DocumentUpload from "../documents/DocumentUpload";
 
 function Chatwindow() {
   const { setUser } = useContext(AuthContext);
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
+  const [showUpload, setShowUpload] = useState(false);
   const {
     prompt,
     setprompt,
@@ -146,7 +148,13 @@ function Chatwindow() {
 
       {loading && <HashLoader color="#36d7b7" />}
       <Chat />
-
+      {showUpload && (
+        <div className="uploadOverlay" onClick={() => setShowUpload(false)}>
+          <div className="uploadPopup" onClick={(e) => e.stopPropagation()}>
+            <DocumentUpload onClose={() => setShowUpload(false)} />
+          </div>
+        </div>
+      )}
       <div className="chatInput">
         {selectedDocument && (
           <div className="selectedPdf">
@@ -162,6 +170,13 @@ function Chatwindow() {
           </div>
         )}
         <div className="inputBox">
+          <div
+            className="uploadIcon"
+            onClick={() => setShowUpload(true)}
+            title="Upload PDF"
+          >
+            <i className="fa-solid fa-plus"></i>
+          </div>
           <input
             type="text"
             placeholder="Ask anything..."

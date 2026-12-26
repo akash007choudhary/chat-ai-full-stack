@@ -76,7 +76,11 @@
     margin: 0;
     max-height: 200px;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #625779 #211d2b;
+    overflow-y: auto;
 }
+
 
 .documentList li {
     display: flex;
@@ -234,3 +238,21 @@ button:hover {
     border: 1px solid rgba(255, 119, 94, 0.25);
     border-radius: 10px;
 }
+
+.documentList::-webkit-scrollbar {
+    width: 7px;
+}
+
+.documentList::-webkit-scrollbar-track {
+    background: #211d2b;
+}
+
+.documentList::-webkit-scrollbar-thumb {
+    background: #625779;
+    border-radius: 10px;
+}
+
+.documentList::-webkit-scrollbar-thumb:hover {
+    background: #9275d6;
+}
+
