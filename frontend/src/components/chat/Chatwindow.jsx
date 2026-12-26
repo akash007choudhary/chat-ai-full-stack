@@ -21,6 +21,8 @@ function Chatwindow() {
     setLoading,
     prevChats,
     setPrevChats,
+    selectedDocument,
+    setSelectedDocument,
   } = useContext(Mycontext);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -146,6 +148,19 @@ function Chatwindow() {
       <Chat />
 
       <div className="chatInput">
+        {selectedDocument && (
+          <div className="selectedPdf">
+            <span>
+              <i className="fa-solid fa-file-pdf"></i>
+              &nbsp; {selectedDocument.originalName}
+            </span>
+
+            <i
+              className="fa-solid fa-xmark"
+              onClick={() => setSelectedDocument(null)}
+            ></i>
+          </div>
+        )}
         <div className="inputBox">
           <input
             type="text"

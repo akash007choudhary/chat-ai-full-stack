@@ -9,6 +9,7 @@ import Login from "./components/auth/Login.jsx";
 import Signup from "./components/auth/Signup.jsx";
 import { Routes, Route, Navigate } from "react-router-dom";
 
+import DocumentUpload from "./components/documents/DocumentUpload";
 
 function App() {
   const { user, authLoading } = useContext(AuthContext);
@@ -19,6 +20,7 @@ function App() {
   const [prevChats, setPrevChats] = useState([]); //stores all chats of curr threads
   const [newChat, setNewChat] = useState(true);
   const [allThreads, setAllThreads] = useState([]);
+  const [selectedDocument, setSelectedDocument] = useState(null);
 
   const providervalues = {
     prompt,
@@ -35,6 +37,8 @@ function App() {
     setNewChat,
     allThreads,
     setAllThreads,
+    selectedDocument,
+    setSelectedDocument,
   };
   if (authLoading) {
     return <h2>Checking authentication...</h2>;
@@ -47,6 +51,8 @@ function App() {
 
       {/* Signup Page */}
       <Route path="/signup" element={user ? <Navigate to="/" /> : <Signup />} />
+
+      <Route path="/upload" element={<DocumentUpload />} />
 
       {/* Chat Application */}
       <Route

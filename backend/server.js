@@ -11,6 +11,8 @@ const passport = require("./config/passport");
 const askAI = require("./utils/askAI");
 const { Messages } = require("openai/resources/chat/completions.js");
 const cookieParser = require("cookie-parser");
+const documentRoutes = require("./routes/documents");
+
 
 const chatroutes = require("./routes/chat");
 // cors and json are used when forntend is added to backend to parse the json file
@@ -22,8 +24,9 @@ app.use(cors({
 }));
 
 
-app.use(cookieParser());
 
+app.use(cookieParser());
+app.use("/api/documents", documentRoutes);
 app.use(passport.initialize());
 app.use("/api/auth", authroutes);
 

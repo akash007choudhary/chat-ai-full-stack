@@ -122,7 +122,7 @@
     right: 4rem;
     width: 150px;
     background-color: #292431;
-     border: 1px solid #443a50;
+    border: 1px solid #443a50;
     padding: 0.3rem 0.5rem;
     border-radius: 10px;
     text-align: left;
@@ -141,4 +141,55 @@
 .dropDownItem:hover {
     background-color: rgba(180, 180, 180, 0.1);
     border-radius: 6px;
+}
+
+/* small pop up of selected pdf  */
+/* SELECTED PDF CARD */
+.selectedPdf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+
+    align-self: flex-start;
+    margin-left: 10%;
+
+
+    width: fit-content;
+    max-width: 90%;
+    min-width: 220px;
+    box-sizing: border-box;
+
+    padding: 10px 14px;
+    margin-bottom: 10px;
+
+    background: #292431;
+    border: 1px solid #51445e;
+    border-radius: 12px;
+
+    color: #f8f5ef;
+    font-size: 13px;
+    text-align: left;
+    gap: 15px;
+}
+
+.selectedPdf span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.selectedPdf .fa-file-pdf {
+    color: #ff775e;
+}
+
+.selectedPdf .fa-xmark {
+    cursor: pointer;
+    color: #a49bac;
+}
+
+.selectedPdf .fa-xmark:hover {
+    color: #ff775e;
+    transform: scale(1.1);
 }

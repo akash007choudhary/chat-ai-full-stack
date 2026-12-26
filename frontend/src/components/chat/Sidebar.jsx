@@ -1,9 +1,11 @@
 import "./Sidebar.css";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Mycontext } from "../../context/Mycontext.jsx";
 import { v1 as uuidv1 } from "uuid";
 
 function Sidebar() {
+  const [documents, setDocuments] = useState([]);
+  const [showDocuments, setShowDocuments] = useState(false);
   const {
     prompt,
     setprompt,
@@ -18,7 +20,30 @@ function Sidebar() {
     allThreads,
     setNewChat,
     setAllThreads,
+    selectedDocument,
+    setSelectedDocument,
   } = useContext(Mycontext);
+
+  const getAllDocuments = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/documents", {
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch documents");
+      }
+
+      const res = await response.json();
+
+      setDocuments(res.documents);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  useEffect(() => {
+    getAllDocuments();
+  }, []);
 
   const getAllThreads = async () => {
     try {
@@ -56,6 +81,9 @@ function Sidebar() {
     getAllThreads();
   }, [currthreadId, reply]);
 
+  useEffect(() => {
+    console.log("Current Selected Document:", selectedDocument);
+  }, [selectedDocument]);
   const createNewChat = () => {
     setNewChat(true);
     setprompt("");
@@ -123,29 +151,71 @@ function Sidebar() {
           <i className="fa-solid fa-pen-to-square"></i>
         </span>
       </button>
+      <div className="myDocuments">
+        <div
+          className="documentsHeading"
+          onClick={() => setShowDocuments(!showDocuments)}
+        >
+          <span>
+            <i className="fa-solid fa-folder"></i>
+            &nbsp; My Documents
+          </span>
 
-      <ul className="history">
-        {allThreads.map((thread) => (
-          <li
-            key={thread.threadId}
-            onClick={() => changeThread(thread.threadId)}
-            className={thread.threadId === currthreadId ? "highlighted" : ""}
-          >
-            <span className="threadTitle">
-              {thread.title.split(" ").length > 3
-                ? thread.title.split(" ").slice(0, 3).join(" ") + "..."
-                : thread.title}
-            </span>
-            <i
-              className="fa-solid fa-trash"
-              onClick={(e) => {
-                e.stopPropagation(); //stop event bubbling
-                deleteThread(thread.threadId);
-              }}
-            ></i>
-          </li>
-        ))}
-      </ul>
+          <i
+            className={`fa-solid ${showDocuments ? "fa-chevron-down" : "fa-chevron-right"}`}
+          ></i>
+        </div>
+
+        {showDocuments && (
+          <ul className="documentList">
+            {documents.length > 0 ? (
+              documents.map((doc) => (
+                <li
+                  key={doc._id}
+                  onClick={() => {
+                    console.log("PDF CLICKED:", doc.originalName);
+                    setSelectedDocument(doc);
+                  }}
+                  className={
+                    selectedDocument?._id === doc._id ? "selectedDocument" : ""
+                  }
+                >
+                  <i className="fa-solid fa-file-pdf"></i>
+                  &nbsp; {doc.originalName}
+                </li>
+              ))
+            ) : (
+              <p>No documents uploaded yet.</p>
+            )}
+          </ul>
+        )}
+      </div>
+      <div className="historyContainer">
+        <h4 className="historyHeading">History</h4>
+
+        <ul className="history">
+          {allThreads.map((thread) => (
+            <li
+              key={thread.threadId}
+              onClick={() => changeThread(thread.threadId)}
+              className={thread.threadId === currthreadId ? "highlighted" : ""}
+            >
+              <span className="threadTitle">
+                {thread.title.split(" ").length > 3
+                  ? thread.title.split(" ").slice(0, 3).join(" ") + "..."
+                  : thread.title}
+              </span>
+              <i
+                className="fa-solid fa-trash"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  deleteThread(thread.threadId);
+                }}
+              ></i>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="sign">
         <p>By AkasH &hearts;</p>

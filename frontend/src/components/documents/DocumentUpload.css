@@ -1,0 +1,99 @@
+.documentUpload {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+.dropZone {
+    width: 100%;
+    min-height: 210px;
+    border: 2px dashed #b8b8c5;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #fafaff;
+    transition: all 0.25s ease;
+    text-align: center;
+    padding: 20px;
+}
+
+.dropZone:hover {
+    border-color: #7656d6;
+    background: #f5f1ff;
+}
+
+.dropZone.dragging {
+    border-color: #7656d6;
+    background: #eee8ff;
+    transform: scale(1.02);
+}
+
+.dropZone h3 {
+    font-size: 20px;
+    margin: 0;
+    color: #29213f;
+}
+
+.dropZone p {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+}
+
+.documentUpload > p {
+    margin: 15px 0;
+    font-size: 14px;
+    color: #444;
+    overflow-wrap: anywhere;
+}
+
+.documentUpload button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #7656d6;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.documentUpload button:hover:not(:disabled) {
+    background: #6242c2;
+}
+
+.documentUpload button:disabled {
+    background: #bcb3d8;
+    cursor: not-allowed;
+}
+
+.documentUpload > p:last-child {
+    text-align: center;
+    color: #25834b;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .documentUpload {
+        margin: 15px auto;
+        padding: 18px;
+    }
+
+    .dropZone {
+        min-height: 180px;
+    }
+}

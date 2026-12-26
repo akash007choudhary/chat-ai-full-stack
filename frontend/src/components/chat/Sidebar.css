@@ -6,7 +6,6 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    flex-direction: 0;
     justify-content: space-between;
      border-right: 1px solid #332a3d;
 }
@@ -30,6 +29,93 @@
     background-color: rgba(139, 101, 197, 0.18);
     border-color: #8b65c5;
 }
+/* MY DOCUMENTS SECTION */
+
+.myDocuments {
+    width: 100%;
+    padding: 5px 12px;
+    flex-shrink: 0;
+}
+
+.documentsHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #e0d8e8;
+    transition: 0.2s;
+}
+
+.documentsHeading:hover {
+    background-color: rgba(139, 101, 197, 0.15);
+}
+
+.documentsHeading span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.documentsHeading .fa-folder {
+    color: #b69add;
+}
+
+.documentsHeading > i {
+    font-size: 12px;
+    color: #a49bac;
+}
+
+/* DOCUMENT LIST */
+
+.documentList {
+    list-style: none;
+    padding: 5px 0 5px 10px;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.documentList li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    margin: 3px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #c8bfce;
+    transition: 0.2s;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.documentList li:hover {
+    background-color: rgba(139, 101, 197, 0.15);
+    color: white;
+}
+
+.documentList li .fa-file-pdf {
+    color: #ff775e;
+    flex-shrink: 0;
+}
+
+/* SELECTED DOCUMENT */
+
+.documentList li.selectedDocument {
+    background-color: rgba(139, 101, 197, 0.25);
+    border: 1px solid rgba(139, 101, 197, 0.4);
+    color: white;
+}
+
+.documentList p {
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #92889e;
+}
 .sidebar span {
     cursor: pointer;
 }
@@ -50,8 +136,32 @@ button:hover {
     background-color: rgba(180, 180, 180, 0.05);
 }
 
+.historyContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: 15px;
+}
+
+.historyHeading {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #999;
+    text-transform: uppercase;
+
+    padding: 12px 15px;
+    margin: 5px 10px 8px 10px;
+
+    border-bottom: 1px solid #3a3a3a;
+}
+
+
+
 .history {
     margin: 10px 0;
+    flex: 1;
     padding: 10px 0 10px 10px;
     min-height: 0;
     overflow-y: auto;
