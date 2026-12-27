@@ -5,6 +5,10 @@ const upload = require("../middleware/multer");
 const auth = require("../middleware/auth");
 const Document = require("../models/documents");
 const fs = require("fs/promises");
+const chunkText = require("../services/chunkText");
+
+const { generateEmbeddings } = require("../services/embeddingService");
+const DocumentChunk = require("../models/documentChunks");
 
 // PDF Upload API
 router.post("/upload", auth, upload.single("document"), async (req, res) => {
@@ -33,6 +37,10 @@ router.post("/upload", auth, upload.single("document"), async (req, res) => {
         message: "This PDF contains no extractable text.",
       });
     }
+
+    const chunks = chunkText(extractedData.pages);
+    console.log("Total Chunks Generated:", chunks.length);
+
     console.log("Total Pages:", extractedData.totalPages);
     console.log("Extracted Pages:", extractedData.pages.length);
     // save pdf metadata
@@ -49,6 +57,26 @@ router.post("/upload", auth, upload.single("document"), async (req, res) => {
     });
 
     await newDocument.save();
+
+    // Generate embeddings for all chunks
+    const texts = chunks.map((chunk) => chunk.chunkText);
+
+    const embeddings = await generateEmbeddings(texts);
+
+    // Prepare documents for MongoDB
+    const chunkDocuments = chunks.map((chunk, index) => ({
+      documentId: newDocument._id,
+      userId: req.userId,
+      pageNumber: chunk.pageNumber,
+      chunkIndex: index,
+      chunkText: chunk.chunkText,
+      embedding: embeddings[index],
+    }));
+
+    // Save all chunks in MongoDB
+    await DocumentChunk.insertMany(chunkDocuments);
+
+    console.log("Chunks and embeddings saved successfully!");
     keepUploadedFile = true;
     res.status(201).json({
       message: "PDF uploaded successfully",

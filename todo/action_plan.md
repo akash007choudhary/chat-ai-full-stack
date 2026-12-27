@@ -70,23 +70,23 @@
 
 ### Concepts to Learn
 
-- [ ] What is chunking?
-- [ ] Why can't we send an entire PDF to an AI model?
-- [ ] What are tokens?
-- [ ] What is chunk size?
-- [ ] What is chunk overlap?
-- [ ] Why is overlap important?
-- [ ] How chunking affects retrieval quality.
+- [X] What is chunking?
+- [X] Why can't we send an entire PDF to an AI model?
+- [X] What are tokens?
+- [X] What is chunk size?
+- [X] What is chunk overlap?
+- [X] Why is overlap important?
+- [X] How chunking affects retrieval quality.
 
 ### Implementation
 
-- [ ] Create chunkService.js.
-- [ ] Divide extracted text into smaller chunks.
-- [ ] Implement configurable chunk size.
-- [ ] Implement chunk overlap.
-- [ ] Preserve page numbers.
-- [ ] Associate chunks with document ID and user ID.
-- [ ] Test chunking with short and long PDFs.
+- [X] Create chunkService.js.
+- [X] Divide extracted text into smaller chunks.
+- [X] Implement configurable chunk size.
+- [X] Implement chunk overlap.
+- [X] Preserve page numbers.
+- [X] Associate chunks with document ID and user ID.
+- [X] Test chunking with short and long PDFs.
 
 **Initial experiment:** Approximately 500–800 tokens per chunk with 100-token overlap.
 
@@ -98,24 +98,24 @@
 
 ### Concepts to Learn
 
-- [ ] What are embeddings?
-- [ ] How does text become a numerical vector?
-- [ ] What is an embedding model?
-- [ ] What is vector dimensionality?
-- [ ] What is semantic similarity?
-- [ ] What is cosine similarity?
-- [ ] Difference between keyword search and semantic search.
-- [ ] Difference between embedding models and generative AI models.
+- [X] What are embeddings?
+- [X] How does text become a numerical vector?
+- [X] What is an embedding model?
+- [X] What is vector dimensionality?
+- [X] What is semantic similarity?
+- [X] What is cosine similarity?
+- [X] Difference between keyword search and semantic search.
+- [X] Difference between embedding models and generative AI models.
 
 ### Implementation
 
-- [ ] Select a free embedding model/API.
-- [ ] Create embeddingService.js.
-- [ ] Send document chunks to embedding API.
-- [ ] Generate embeddings for each chunk.
-- [ ] Handle API errors and rate limits.
-- [ ] Verify embedding dimensions.
-- [ ] Test embedding generation.
+- [X] Select a free embedding model/API.
+- [X] Create embeddingService.js.
+- [X] Send document chunks to embedding API.
+- [X] Generate embeddings for each chunk.
+- [X] Handle API errors and rate limits.
+- [X] Verify embedding dimensions.
+- [X] Test embedding generation.
 
 **Expected Result:** Every document chunk has a corresponding embedding vector.
 
@@ -125,19 +125,19 @@
 
 ### Concepts to Learn
 
-- [ ] What is a vector database?
-- [ ] What is vector indexing?
-- [ ] What is MongoDB Atlas Vector Search?
-- [ ] What is similarity search?
-- [ ] What is Top-K retrieval?
-- [ ] How are vectors stored and searched?
+- [X] What is a vector database?
+- [X] What is vector indexing?
+- [X] What is MongoDB Atlas Vector Search?
+- [X] What is similarity search?
+- [X] What is Top-K retrieval?
+- [X] How are vectors stored and searched?
 
 ### Implementation
 
-- [ ] Create document schema.
-- [ ] Create documentChunks schema.
-- [ ] Store document metadata.
-- [ ] Store chunks and their embeddings.
+- [X] Create document schema.
+- [X] Create documentChunks schema.
+- [X] Store document metadata.
+- [X] Store chunks and their embeddings.
 - [ ] Create MongoDB Atlas Vector Search index.
 - [ ] Configure vector dimensions and similarity metric.
 - [ ] Implement vector search query.
@@ -200,15 +200,15 @@
 
 ### Implementation
 
-- [ ] Support multiple PDF uploads.
-- [ ] Display all uploaded documents.
-- [ ] Select a particular document for conversation.
-- [ ] Support searching across multiple selected documents.
+- [X] Support multiple PDF uploads.
+- [X] Display all uploaded documents.
+- [X] Select a particular document for conversation.
+- [X] Support searching across multiple selected documents.
 - [ ] Delete uploaded documents.
 - [ ] Delete associated chunks and embeddings.
 - [ ] Delete physical PDF files.
-- [ ] Ensure users can access only their own documents.
-- [ ] Handle duplicate uploads appropriately.
+- [X] Ensure users can access only their own documents.
+- [X] Handle duplicate uploads appropriately.
 
 ### Concepts to Learn
 
@@ -261,7 +261,6 @@
 - [ ] Test document deletion.
 - [ ] Test AI API failures.
 - [ ] Test MongoDB connection failures.
-
 
 # FINAL RAG ARCHITECTURE
 
