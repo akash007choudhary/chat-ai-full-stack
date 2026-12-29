@@ -53,6 +53,7 @@ function Chatwindow() {
       body: JSON.stringify({
         message: userMessage,
         threadId: currthreadId,
+        documentId: selectedDocument?._id || null,
       }),
     };
 

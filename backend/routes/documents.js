@@ -6,6 +6,8 @@ const auth = require("../middleware/auth");
 const Document = require("../models/documents");
 const fs = require("fs/promises");
 const chunkText = require("../services/chunkText");
+const similaritySearch = require("../services/similaritySearch");
+const mongoose = require("mongoose");
 
 const { generateEmbeddings } = require("../services/embeddingService");
 const DocumentChunk = require("../models/documentChunks");
@@ -115,6 +117,56 @@ router.get("/", auth, async (req, res) => {
   } catch (err) {
     res.status(500).json({
       message: "Error fetching documents",
+      error: err.message,
+    });
+  }
+});
+
+// Similarity Search API
+router.post("/:documentId/search", auth, async (req, res) => {
+  try {
+    const { documentId } = req.params;
+    const { question } = req.body;
+
+    // Step 1: Validate question
+    if (!question || !question.trim()) {
+      return res.status(400).json({
+        message: "Please provide a question",
+      });
+    }
+
+    // Step 2: Validate documentId
+    if (!mongoose.Types.ObjectId.isValid(documentId)) {
+      return res.status(400).json({
+        message: "Invalid document ID",
+      });
+    }
+
+    // Step 3: Check whether this document belongs to the logged-in user
+    const document = await Document.findOne({
+      _id: documentId,
+      userId: req.userId,
+    });
+
+    if (!document) {
+      return res.status(404).json({
+        message: "Document not found",
+      });
+    }
+
+    // Step 4: Perform similarity search
+    const results = await similaritySearch(question, req.userId, documentId);
+
+    // Step 5: Return relevant chunks
+    res.status(200).json({
+      message: "Similarity search successful",
+      results: results,
+    });
+  } catch (err) {
+    console.error("SIMILARITY SEARCH ERROR:", err);
+
+    res.status(500).json({
+      message: "Error performing similarity search",
       error: err.message,
     });
   }

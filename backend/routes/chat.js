@@ -3,6 +3,7 @@ const router = express.Router();
 const { askAI } = require("../utils/askAI");
 const { Thread } = require("../models/threads");
 const auth = require("../middleware/auth");
+const similaritySearch = require("../services/similaritySearch");
 
 router.post("/test", auth, async (req, res) => {
   try {
@@ -72,7 +73,7 @@ router.delete("/thread/:threadId", auth, async (req, res) => {
 
 // curcial route
 router.post("/chat", auth, async (req, res) => {
-  const { threadId, message } = req.body;
+  const { threadId, message, documentId } = req.body;
 
   if (!threadId || !message) {
     return res.status(400).json({ error: "missing required fields" });
@@ -100,7 +101,21 @@ router.post("/chat", auth, async (req, res) => {
       thread.messages.push({ role: "user", content: message });
     }
 
-    const assistantReply = await askAI(message);
+    let context = "";
+
+    if (documentId) {
+      const retrievedChunks = await similaritySearch(
+        message,
+        req.userId,
+        documentId,
+      );
+      console.log("Retrieved Chunks:", retrievedChunks);
+      console.log("Number of Chunks:", retrievedChunks.length);
+      context = retrievedChunks.map((chunk) => chunk.chunkText).join("\n\n");
+      console.log("FINAL PDF CONTEXT:", context);
+    }
+
+    const assistantReply = await askAI(message, context);
 
     thread.messages.push({ role: "assistant", content: assistantReply });
     thread.updatedAt = new Date();
