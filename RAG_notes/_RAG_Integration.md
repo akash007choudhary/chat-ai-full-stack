@@ -1,9 +1,3 @@
-# SigmaGPT – RAG Integration Notes
-
-**Date:** 30 December 2026
-
-## 1. What We Added Today
-
 Today, we connected the existing PDF retrieval pipeline to the AI chat system. This completed the main integration of Retrieval-Augmented Generation (RAG) in SigmaGPT.
 
 The goal is to let SigmaGPT answer questions using information retrieved from the PDF selected by the user.
@@ -74,6 +68,7 @@ async function askAI(prompt, context = "") {
 ```
 
 When context is available, the request includes instructions telling the AI to:
+
 - Prioritise the provided document context.
 - Avoid making up information not present in the document.
 - Clearly say when the answer is not available in the document.
@@ -123,11 +118,11 @@ Save and return the assistant's reply
 
 This is the RAG process:
 
-| Stage | What SigmaGPT does |
-|---|---|
-| Retrieval | Finds relevant PDF chunks using vector search |
-| Augmentation | Adds the retrieved chunks to the AI request as context |
-| Generation | The AI generates an answer using the question and context |
+| Stage        | What SigmaGPT does                                        |
+| ------------ | --------------------------------------------------------- |
+| Retrieval    | Finds relevant PDF chunks using vector search             |
+| Augmentation | Adds the retrieved chunks to the AI request as context    |
+| Generation   | The AI generates an answer using the question and context |
 
 The prompt is the way we provide the retrieved context to the language model. The prompt by itself is not RAG; retrieval from the document and adding that retrieved information to the model request together form the RAG workflow.
 
@@ -135,14 +130,14 @@ The prompt is the way we provide the retrieved context to the language model. Th
 
 The following checks were performed:
 
-- [x] Asked questions whose answers were present in the selected PDF.
-- [x] Checked that the AI could identify information from the document.
-- [x] Asked questions about information not present in the PDF.
-- [x] Checked normal chat without selecting a PDF.
-- [x] Switched between PDFs and tested document-specific answers.
-- [x] Verified user-level document isolation.
-- [x] Tested chat history persistence, opening previous conversations and deleting conversations.
-- [x] Tested a protected API route without authentication; it returned **401 Unauthorized**, as expected.
+- [X] Asked questions whose answers were present in the selected PDF.
+- [X] Checked that the AI could identify information from the document.
+- [X] Asked questions about information not present in the PDF.
+- [X] Checked normal chat without selecting a PDF.
+- [X] Switched between PDFs and tested document-specific answers.
+- [X] Verified user-level document isolation.
+- [X] Tested chat history persistence, opening previous conversations and deleting conversations.
+- [X] Tested a protected API route without authentication; it returned **401 Unauthorized**, as expected.
 
 ## 7. Important Notes
 
@@ -157,6 +152,7 @@ The following checks were performed:
 The main RAG integration is implemented and the core flows tested.
 
 Remaining work:
+
 1. Complete additional edge-case and error-handling tests.
 2. Review and organise frontend and backend code.
 3. Prepare the project README and architecture documentation.
