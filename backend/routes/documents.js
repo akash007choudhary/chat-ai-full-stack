@@ -172,4 +172,73 @@ router.post("/:documentId/search", auth, async (req, res) => {
   }
 });
 
+
+// DELETE document, associated chunks and physical PDF
+router.delete("/:documentId", auth, async (req, res) => {
+  try {
+    const { documentId } = req.params;
+
+    // Step 1: Validate document ID
+    if (!mongoose.Types.ObjectId.isValid(documentId)) {
+      return res.status(400).json({
+        message: "Invalid document ID",
+      });
+    }
+
+    // Step 2: Find document belonging to the logged-in user
+    const document = await Document.findOne({
+      _id: documentId,
+      userId: req.userId,
+    });
+
+    if (!document) {
+      return res.status(404).json({
+        message: "Document not found",
+      });
+    }
+
+    // Step 3: Delete physical PDF from local storage
+    if (document.filePath) {
+      try {
+        await fs.unlink(document.filePath);
+        console.log("Physical PDF deleted successfully");
+      } catch (err) {
+        // File may already have been deleted
+        // ENOENT = Error NO ENTry
+        if (err.code !== "ENOENT") {
+          throw err;
+        }
+      }
+    }
+
+    // Step 4: Delete all associated chunks and embeddings
+    const deletedChunks = await DocumentChunk.deleteMany({
+      documentId: document._id,
+      userId: req.userId,
+    });
+
+    console.log("Deleted chunks:", deletedChunks.deletedCount);
+
+    // Step 5: Delete document metadata
+    await Document.deleteOne({
+      _id: document._id,
+      userId: req.userId,
+    });
+
+    // Step 6: Send success response
+    res.status(200).json({
+      message: "Document and associated data deleted successfully",
+      deletedChunks: deletedChunks.deletedCount,
+    });
+
+  } catch (err) {
+    console.error("DOCUMENT DELETION ERROR:", err);
+
+    res.status(500).json({
+      message: "Error deleting document",
+      error: err.message,
+    });
+  }
+});
+
 module.exports = router;

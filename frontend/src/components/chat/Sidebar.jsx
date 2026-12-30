@@ -4,11 +4,11 @@ import { Mycontext } from "../../context/Mycontext.jsx";
 import { v1 as uuidv1 } from "uuid";
 
 function Sidebar() {
-  
   const [showDocuments, setShowDocuments] = useState(false);
+  const [documentToDelete, setDocumentToDelete] = useState(null);
   const {
     documents,
-setDocuments,
+    setDocuments,
     prompt,
     setprompt,
     reply,
@@ -46,6 +46,36 @@ setDocuments,
   useEffect(() => {
     getAllDocuments();
   }, []);
+
+  const deleteDocument = async (documentId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/documents/${documentId}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to delete document");
+      }
+
+      // Remove deleted document from frontend state
+      setDocuments((prev) => prev.filter((doc) => doc._id !== documentId));
+
+      // Clear selected document if it was deleted
+      if (selectedDocument?._id === documentId) {
+        setSelectedDocument(null);
+      }
+
+      console.log(result.message);
+    } catch (err) {
+      console.error("DOCUMENT DELETION ERROR:", err);
+    }
+  };
 
   const getAllThreads = async () => {
     try {
@@ -182,8 +212,18 @@ setDocuments,
                     selectedDocument?._id === doc._id ? "selectedDocument" : ""
                   }
                 >
-                  <i className="fa-solid fa-file-pdf"></i>
-                  &nbsp; {doc.originalName}
+                  <span className="documentName">
+                    <i className="fa-solid fa-file-pdf"></i>
+                    &nbsp; {doc.originalName}
+                  </span>
+
+                  <i
+                    className="fa-solid fa-trash deleteDocument"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDocumentToDelete(doc);
+                    }}
+                  ></i>
                 </li>
               ))
             ) : (
@@ -222,6 +262,46 @@ setDocuments,
       <div className="sign">
         <p>By AkasH &hearts;</p>
       </div>
+      {documentToDelete && (
+  <div
+    className="deleteModalOverlay"
+    onClick={() => setDocumentToDelete(null)}
+  >
+    <div
+      className="deleteModal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <i className="fa-solid fa-trash deleteModalIcon"></i>
+
+      <h3>Delete Document?</h3>
+
+      <p>
+        Are you sure you want to delete
+        <strong> {documentToDelete.originalName}</strong>?
+        This action cannot be undone.
+      </p>
+
+      <div className="deleteModalButtons">
+        <button
+          className="cancelDeleteBtn"
+          onClick={() => setDocumentToDelete(null)}
+        >
+          Cancel
+        </button>
+
+        <button
+          className="confirmDeleteBtn"
+          onClick={() => {
+            deleteDocument(documentToDelete._id);
+            setDocumentToDelete(null);
+          }}
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+)}
     </section>
   );
 }
